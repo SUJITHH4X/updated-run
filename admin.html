@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SCX CORPORATION - ADD USER</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+:root{
+  --bg:#050505;
+  --card:#101010;
+  --neon:#ff003c;
+  --neon2:#ff4d6d;
+  --text:#ffffff;
+  --gray:#999;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* Glow Background */
+body::before{
+  content:'';
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:var(--neon);
+  filter:blur(220px);
+  opacity:0.15;
+  top:-150px;
+  left:-150px;
+  z-index:-1;
+}
+
+/* Header */
+.header{
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,0,60,0.2);
+  box-shadow:0 0 20px rgba(255,0,60,0.25);
+  padding:15px 25px;
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+}
+
+.header-container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:24px;
+  font-weight:700;
+  text-shadow:0 0 12px var(--neon);
+}
+
+.header-title i{
+  color:var(--neon);
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.icon-btn{
+  width:42px;
+  height:42px;
+  border:none;
+  border-radius:12px;
+  background:#111;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 10px rgba(255,0,60,0.15);
+}
+
+.icon-btn:hover{
+  background:var(--neon);
+  transform:scale(1.08);
+}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;
+  top:80px;
+  left:0;
+  width:250px;
+  height:100%;
+  background:#0a0a0a;
+  border-right:1px solid rgba(255,0,60,0.2);
+  box-shadow:0 0 20px rgba(255,0,60,0.12);
+  padding-top:20px;
+}
+
+.sidebar-menu{
+  list-style:none;
+}
+
+.sidebar-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#bbb;
+  text-decoration:none;
+  padding:15px 22px;
+  transition:0.3s;
+  border-left:3px solid transparent;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active{
+  background:rgba(255,0,60,0.12);
+  color:var(--neon2);
+  border-left:3px solid var(--neon);
+  text-shadow:0 0 10px var(--neon);
+}
+
+/* Main */
+.main-content{
+  margin-left:250px;
+  margin-top:100px;
+  padding:25px;
+}
+
+.card{
+  background:rgba(15,15,15,0.96);
+  border-radius:18px;
+  border:1px solid rgba(255,0,60,0.2);
+  box-shadow:
+    0 0 20px rgba(255,0,60,0.12),
+    inset 0 0 10px rgba(255,0,60,0.04);
+  padding:30px;
+}
+
+.page-title{
+  font-size:32px;
+  margin-bottom:25px;
+  text-shadow:0 0 12px var(--neon);
+}
+
+/* Form */
+.form-group{
+  margin-bottom:22px;
+}
+
+.label{
+  display:block;
+  margin-bottom:8px;
+  color:#ddd;
+  font-weight:600;
+}
+
+.form-control{
+  width:100%;
+  background:#0f0f0f;
+  border:1px solid rgba(255,0,60,0.2);
+  color:white;
+  border-radius:12px;
+  padding:14px;
+  transition:0.3s;
+}
+
+.form-control:focus{
+  border-color:var(--neon);
+  outline:none;
+  box-shadow:0 0 15px rgba(255,0,60,0.35);
+  background:#111;
+}
+
+.form-control::placeholder{
+  color:#666;
+}
+
+.password-container{
+  position:relative;
+}
+
+.toggle-password{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:none;
+  color:#bbb;
+  cursor:pointer;
+}
+
+/* Radio & Checkbox */
+.radio-group{
+  display:flex;
+  gap:20px;
+}
+
+.form-check{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.form-check-input{
+  accent-color:var(--neon);
+}
+
+.form-check-label{
+  color:#ccc;
+}
+
+/* Button */
+.btn-primary{
+  width:100%;
+  background:linear-gradient(45deg,var(--neon),#ff1744);
+  border:none;
+  color:white;
+  padding:15px;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 18px rgba(255,0,60,0.3);
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 0 28px rgba(255,0,60,0.45);
+}
+
+/* Result */
+.form-result{
+  margin-top:18px;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:600;
+}
+
+.form-result.success{
+  background:rgba(0,255,150,0.12);
+  color:#00ff99;
+}
+
+.form-result.error{
+  background:rgba(255,0,60,0.12);
+  color:#ff4d6d;
+}
+
+/* Maintenance */
+.maintenance-warning{
+  background:rgba(255,0,60,0.12);
+  color:#ff4d6d;
+  border:1px solid rgba(255,0,60,0.25);
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:20px;
+  text-align:center;
+  font-weight:600;
+}
+
+/* Logo */
+.logo{
+  border-radius:50%;
+  border:2px solid var(--neon);
+  box-shadow:0 0 15px rgba(255,0,60,0.35);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--neon);
+  border-radius:20px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+    top:0;
+  }
+
+  .main-content{
+    margin-left:0;
+    margin-top:20px;
+  }
+
+  .header-container{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <div class="header-container">
+
+    <div class="header-title">
+      <i class="fas fa-user-plus"></i>
+      SCX CORPORATION
+    </div>
+
+    <div class="header-actions">
+
+      <button class="icon-btn">
+        <i class="fas fa-bell"></i>
+      </button>
+
+      <img src="logo.png" width="45" height="45" class="logo">
+
+    </div>
+
+  </div>
+
+</header>
+
+<aside class="sidebar">
+
+  <ul class="sidebar-menu">
+
+    <li>
+      <a href="index.html" class="sidebar-link">
+        <i class="fas fa-chart-line"></i>
+        Dashboard
+      </a>
+    </li>
+
+    <li>
+      <a href="admin.html" class="sidebar-link active">
+        <i class="fas fa-user-plus"></i>
+        Add User
+      </a>
+    </li>
+
+    <li>
+      <a href="dashboard.html" class="sidebar-link">
+        <i class="fas fa-users"></i>
+        Manage Users
+      </a>
+    </li>
+
+    <li>
+      <a href="settings.html" class="sidebar-link">
+        <i class="fas fa-cog"></i>
+        Settings
+      </a>
+    </li>
+
+  </ul>
+
+</aside>
+
+<main class="main-content">
+
+  <div class="maintenance-warning" id="maintenanceWarning" style="display:none;">
+    ⚠ SCX CORPORATION SERVER IS UNDER MAINTENANCE
+  </div>
+
+  <div class="card">
+
+    <h1 class="page-title">
+      ADD NEW USER
+    </h1>
+
+    <form id="addUserForm">
+
+      <div class="form-group">
+        <label class="label">Username</label>
+        <input type="text" id="username" class="form-control" placeholder="Enter username" required>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Password</label>
+
+        <div class="password-container">
+
+          <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+
+          <button type="button" class="toggle-password">
+            <i class="fas fa-eye"></i>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Valid Until</label>
+        <input type="datetime-local" id="validity" class="form-control" required>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Status</label>
+
+        <div class="form-check">
+          <input type="checkbox" id="statusCheckbox" class="form-check-input">
+          <label for="statusCheckbox" class="form-check-label">
+            Active User
+          </label>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+
+        <label class="label">Device Access</label>
+
+        <div class="radio-group">
+
+          <div class="form-check">
+            <input type="radio" id="device1" name="access" value="1" class="form-check-input" checked>
+            <label for="device1" class="form-check-label">
+              1 Device
+            </label>
+          </div>
+
+          <div class="form-check">
+            <input type="radio" id="deviceUnlimited" name="access" value="∞" class="form-check-input">
+            <label for="deviceUnlimited" class="form-check-label">
+              Unlimited Devices
+            </label>
+          </div>
+
+        </div>
+
+      </div>
+
+      <button type="submit" class="btn-primary">
+        <i class="fas fa-user-plus"></i>
+        ADD USER
+      </button>
+
+      <div id="result" class="form-result"></div>
+
+    </form>
+
+  </div>
+
+</main>
+
+<script type="module">
+
+import { db } from "./firebase-config.js";
+import { ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+/* Password Toggle */
+
+const togglePassword = document.querySelector('.toggle-password');
+const passwordInput = document.getElementById('password');
+
+togglePassword.addEventListener('click', () => {
+
+  const icon = togglePassword.querySelector('i');
+
+  if(passwordInput.type === 'password'){
+    passwordInput.type = 'text';
+    icon.classList.replace('fa-eye','fa-eye-slash');
+  }else{
+    passwordInput.type = 'password';
+    icon.classList.replace('fa-eye-slash','fa-eye');
+  }
+
+});
+
+/* Add User */
+
+const addUserForm = document.getElementById('addUserForm');
+const resultEl = document.getElementById('result');
+
+addUserForm.addEventListener('submit', (e) => {
+
+  e.preventDefault();
+
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const validity = document.getElementById('validity').value;
+  const isActive = document.getElementById('statusCheckbox').checked;
+  const access = document.querySelector('input[name="access"]:checked').value;
+
+  const status = isActive ? 'active' : 'inactive';
+
+  if(!username || !password || !validity){
+    showResult('Please fill all fields','error');
+    return;
+  }
+
+  const date = new Date(validity);
+
+  const pad = n => n.toString().padStart(2,'0');
+
+  const formattedDate =
+  `${pad(date.getDate())}-${pad(date.getMonth()+1)}-${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+
+  const now = new Date();
+
+  const rgtime =
+  `${pad(now.getDate())}-${pad(now.getMonth()+1)}-${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+  const userRef = ref(db, `userinfo/${username}`);
+
+  set(userRef,{
+    username:username,
+    password:password,
+    status:status,
+    validity:formattedDate,
+    access:access,
+    device:'null',
+    rgtime:rgtime
+  })
+
+  .then(() => {
+
+    showResult('User added successfully!','success');
+    addUserForm.reset();
+
+  })
+
+  .catch((error) => {
+
+    showResult(error.message,'error');
+
+  });
+
+});
+
+function showResult(message,type){
+
+  resultEl.textContent = message;
+  resultEl.className = `form-result ${type}`;
+
+  setTimeout(() => {
+
+    resultEl.textContent = '';
+    resultEl.className = 'form-result';
+
+  },3000);
+
+}
+
+/* Maintenance Mode */
+
+const maintenanceWarning = document.getElementById('maintenanceWarning');
+
+const settingsRef = ref(db,'settings/maintenanceMode');
+
+onValue(settingsRef,(snapshot)=>{
+
+  const inMaintenance = snapshot.val();
+
+  if(inMaintenance){
+    maintenanceWarning.style.display = 'block';
+  }else{
+    maintenanceWarning.style.display = 'none';
+  }
+
+});
+
+</script>
+
+</body>
+</html>

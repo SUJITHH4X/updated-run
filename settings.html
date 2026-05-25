@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCX CORPORATION | VIP SETTINGS</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#050816;
+      --card:#0d1328;
+      --card2:#111a35;
+      --line:#1d2a52;
+
+      --cyan:#00f7ff;
+      --purple:#8b5cf6;
+      --pink:#ff008c;
+      --green:#00ff99;
+
+      --text:#ffffff;
+      --text2:#aab4d0;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+      radial-gradient(circle at top left,#13234d 0%,#050816 35%),
+      radial-gradient(circle at bottom right,#21003d 0%,#050816 40%);
+      min-height:100vh;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:100%;
+      height:100%;
+      background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:40px 40px;
+      z-index:-1;
+    }
+
+    .header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:75px;
+      backdrop-filter:blur(14px);
+      background:rgba(5,8,22,0.85);
+      border-bottom:1px solid rgba(0,247,255,0.15);
+      z-index:1000;
+    }
+
+    .header-inner{
+      width:95%;
+      max-width:1400px;
+      margin:auto;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .left{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .menu-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:12px;
+      background:rgba(255,255,255,0.05);
+      color:white;
+      cursor:pointer;
+      transition:.3s;
+      font-size:18px;
+    }
+
+    .menu-btn:hover{
+      background:rgba(0,247,255,0.15);
+      box-shadow:0 0 20px rgba(0,247,255,0.4);
+      transform:scale(1.05);
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-icon{
+      width:50px;
+      height:50px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--cyan),var(--purple));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+      box-shadow:0 0 25px rgba(0,247,255,0.4);
+    }
+
+    .logo h1{
+      font-family:'Orbitron',sans-serif;
+      font-size:20px;
+      letter-spacing:2px;
+      background:linear-gradient(to right,#fff,var(--cyan));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .top-icon{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.05);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:.3s;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .top-icon:hover{
+      background:rgba(0,247,255,0.12);
+      transform:translateY(-2px);
+      box-shadow:0 0 20px rgba(0,247,255,0.4);
+    }
+
+    .sidebar{
+      position:fixed;
+      top:75px;
+      left:0;
+      width:260px;
+      height:calc(100% - 75px);
+      background:rgba(9,14,32,0.96);
+      border-right:1px solid rgba(0,247,255,0.08);
+      padding:25px 18px;
+      transition:.4s;
+      z-index:999;
+    }
+
+    .sidebar.hide{
+      left:-260px;
+    }
+
+    .nav-item{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:15px;
+      border-radius:14px;
+      color:var(--text2);
+      text-decoration:none;
+      margin-bottom:10px;
+      transition:.3s;
+      font-weight:600;
+      border:1px solid transparent;
+    }
+
+    .nav-item:hover,
+    .nav-item.active{
+      background:linear-gradient(90deg,rgba(0,247,255,0.15),rgba(139,92,246,0.15));
+      border:1px solid rgba(0,247,255,0.2);
+      color:white;
+      box-shadow:0 0 20px rgba(0,247,255,0.15);
+    }
+
+    .main{
+      margin-left:260px;
+      padding:110px 30px 40px;
+      transition:.4s;
+    }
+
+    .main.full{
+      margin-left:0;
+    }
+
+    .title{
+      font-family:'Orbitron',sans-serif;
+      font-size:32px;
+      margin-bottom:25px;
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .title i{
+      color:var(--cyan);
+      text-shadow:0 0 20px var(--cyan);
+    }
+
+    .card{
+      background:linear-gradient(145deg,var(--card),var(--card2));
+      border-radius:24px;
+      padding:30px;
+      border:1px solid rgba(0,247,255,0.08);
+      box-shadow:
+      0 0 25px rgba(0,0,0,0.4),
+      inset 0 0 25px rgba(255,255,255,0.02);
+      margin-bottom:25px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:2px;
+      background:linear-gradient(to right,transparent,var(--cyan),transparent);
+      animation:scan 4s linear infinite;
+    }
+
+    @keyframes scan{
+      100%{
+        left:100%;
+      }
+    }
+
+    .card h2{
+      font-family:'Orbitron',sans-serif;
+      margin-bottom:25px;
+      color:var(--cyan);
+      font-size:22px;
+      letter-spacing:1px;
+    }
+
+    .form-group{
+      margin-bottom:22px;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:10px;
+      color:#dce7ff;
+      font-weight:600;
+    }
+
+    .form-control{
+      width:100%;
+      padding:16px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.04);
+      color:white;
+      outline:none;
+      font-size:15px;
+      transition:.3s;
+    }
+
+    .form-control:focus{
+      border-color:var(--cyan);
+      box-shadow:0 0 20px rgba(0,247,255,0.3);
+    }
+
+    .switch-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:20px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .switch-text h3{
+      margin-bottom:5px;
+      color:white;
+    }
+
+    .switch-text p{
+      color:var(--text2);
+      font-size:14px;
+    }
+
+    .switch{
+      position:relative;
+      width:70px;
+      height:34px;
+    }
+
+    .switch input{
+      display:none;
+    }
+
+    .slider{
+      position:absolute;
+      cursor:pointer;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:#333;
+      transition:.4s;
+      border-radius:40px;
+    }
+
+    .slider::before{
+      content:'';
+      position:absolute;
+      width:26px;
+      height:26px;
+      left:4px;
+      bottom:4px;
+      background:white;
+      transition:.4s;
+      border-radius:50%;
+    }
+
+    input:checked + .slider{
+      background:linear-gradient(90deg,var(--cyan),var(--purple));
+      box-shadow:0 0 20px rgba(0,247,255,0.5);
+    }
+
+    input:checked + .slider::before{
+      transform:translateX(36px);
+    }
+
+    .save-btn{
+      width:100%;
+      border:none;
+      padding:16px;
+      border-radius:16px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      color:white;
+      background:linear-gradient(90deg,var(--cyan),var(--purple));
+      transition:.3s;
+      margin-top:10px;
+      font-family:'Orbitron',sans-serif;
+      letter-spacing:1px;
+    }
+
+    .save-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 30px rgba(0,247,255,0.5);
+    }
+
+    .result{
+      margin-top:15px;
+      padding:14px;
+      border-radius:14px;
+      text-align:center;
+      display:none;
+      font-weight:600;
+    }
+
+    .success{
+      background:rgba(0,255,153,0.12);
+      border:1px solid rgba(0,255,153,0.3);
+      color:var(--green);
+      display:block;
+    }
+
+    .error{
+      background:rgba(255,0,140,0.12);
+      border:1px solid rgba(255,0,140,0.3);
+      color:var(--pink);
+      display:block;
+    }
+
+    @media(max-width:900px){
+
+      .sidebar{
+        left:-260px;
+      }
+
+      .sidebar.show{
+        left:0;
+      }
+
+      .main{
+        margin-left:0;
+        padding:100px 15px 30px;
+      }
+
+      .title{
+        font-size:24px;
+      }
+
+      .card{
+        padding:20px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+
+      <div class="left">
+
+        <button class="menu-btn" id="menuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+
+          <h1>SCX CORPORATION</h1>
+        </div>
+
+      </div>
+
+      <div class="top-actions">
+
+        <div class="top-icon">
+          <i class="fas fa-bell"></i>
+        </div>
+
+        <div class="top-icon">
+          <i class="fas fa-user-secret"></i>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+
+    <a href="index.html" class="nav-item">
+      <i class="fas fa-chart-line"></i>
+      Dashboard
+    </a>
+
+    <a href="admin.html" class="nav-item">
+      <i class="fas fa-user-plus"></i>
+      Add User
+    </a>
+
+    <a href="dashboard.html" class="nav-item">
+      <i class="fas fa-users"></i>
+      Manage Users
+    </a>
+
+    <a href="settings.html" class="nav-item active">
+      <i class="fas fa-gear"></i>
+      Settings
+    </a>
+
+  </aside>
+
+  <main class="main" id="main">
+
+    <h1 class="title">
+      <i class="fas fa-sliders"></i>
+      VIP SETTINGS PANEL
+    </h1>
+
+    <div class="card">
+
+      <h2>
+        SYSTEM CONTROL
+      </h2>
+
+      <div class="switch-box">
+
+        <div class="switch-text">
+          <h3>Maintenance Mode</h3>
+          <p>Enable or disable SCX system access.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="maintenanceToggle">
+          <span class="slider"></span>
+        </label>
+
+      </div>
+
+      <div id="maintenanceResult" class="result"></div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>
+        APP UPDATE SETTINGS
+      </h2>
+
+      <div class="form-group">
+        <label>APP VERSION</label>
+        <input type="text" id="versionInput" class="form-control" placeholder="Example : v5.0.0">
+      </div>
+
+      <div class="form-group">
+        <label>UPDATE MESSAGE</label>
+        <input type="text" id="messageInput" class="form-control" placeholder="Example : New security update added">
+      </div>
+
+      <div class="form-group">
+        <label>UPDATE LINK</label>
+        <input type="text" id="linkInput" class="form-control" placeholder="https://yourlink.com">
+      </div>
+
+      <button id="saveBtn" class="save-btn">
+        <i class="fas fa-floppy-disk"></i>
+        SAVE SETTINGS
+      </button>
+
+      <div id="settingsResult" class="result"></div>
+
+    </div>
+
+  </main>
+
+<script type="module">
+
+import { db } from "./firebase-config.js";
+import { ref, onValue, update } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const main = document.getElementById("main");
+
+menuBtn.onclick = () =>{
+
+  if(window.innerWidth <= 900){
+
+    sidebar.classList.toggle("show");
+
+  }else{
+
+    sidebar.classList.toggle("hide");
+    main.classList.toggle("full");
+
+  }
+
+};
+
+const maintenanceToggle = document.getElementById("maintenanceToggle");
+const maintenanceResult = document.getElementById("maintenanceResult");
+
+const versionInput = document.getElementById("versionInput");
+const messageInput = document.getElementById("messageInput");
+const linkInput = document.getElementById("linkInput");
+
+const saveBtn = document.getElementById("saveBtn");
+const settingsResult = document.getElementById("settingsResult");
+
+const appRef = ref(db, "settings/appupdate");
+
+onValue(appRef, (snapshot)=>{
+
+  const data = snapshot.val();
+
+  if(data){
+
+    maintenanceToggle.checked = data.maintenanceMode === "true";
+
+    versionInput.value = data.version || "";
+    messageInput.value = data.message || "";
+    linkInput.value = data.link || "";
+
+  }
+
+});
+
+maintenanceToggle.addEventListener("change", ()=>{
+
+  update(appRef,{
+    maintenanceMode: maintenanceToggle.checked ? "true" : "false"
+  })
+
+  .then(()=>{
+
+    showResult(
+      maintenanceResult,
+      maintenanceToggle.checked
+      ? "Maintenance Mode Enabled"
+      : "Maintenance Mode Disabled",
+      "success"
+    );
+
+  })
+
+  .catch((err)=>{
+
+    showResult(
+      maintenanceResult,
+      err.message,
+      "error"
+    );
+
+  });
+
+});
+
+saveBtn.addEventListener("click", ()=>{
+
+  const data = {
+
+    version: versionInput.value.trim(),
+    message: messageInput.value.trim(),
+    link: linkInput.value.trim(),
+    maintenanceMode: maintenanceToggle.checked ? "true" : "false"
+
+  };
+
+  update(appRef,data)
+
+  .then(()=>{
+
+    showResult(
+      settingsResult,
+      "SCX Settings Saved Successfully",
+      "success"
+    );
+
+  })
+
+  .catch((err)=>{
+
+    showResult(
+      settingsResult,
+      err.message,
+      "error"
+    );
+
+  });
+
+});
+
+function showResult(element,message,type){
+
+  element.className = `result ${type}`;
+  element.innerText = message;
+
+  setTimeout(()=>{
+
+    element.className = "result";
+    element.innerText = "";
+
+  },3000);
+
+}
+
+</script>
+
+</body>
+</html>
